@@ -51,6 +51,8 @@ Conduct correlations for the given data and label features depending on the corr
 
 Splits data (and labels) into train and test sets and calls normalization for each of those tests depending on the normalization method set by user in the config. Returns normalized train and test data and labels.
 
+## 7. Normal_dataframe
+
 
 
 
