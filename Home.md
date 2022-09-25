@@ -44,14 +44,39 @@ Conducts preprocessing of data and label dataframes to check SampleID concordanc
 ### 5. Correlation
 [Correlation](https://github.com/skr1/Imagene/blob/f093441aad25e8dbb13f33cfd0523ce74cb6a3de/Imagene_v2_2.py#L70)
 
-Conduct correlations for the given data and label features depending on the correlation method (aka pearson or spearman) and correlation co-efficient threshold chosen by user. Returns significantly (p_adjust<0.05) correlated features. Users have option to select the method used to adjust p-values in the config. Correlation-plots get casted on the Report.
+Conduct correlations for the given data and label features depending on the correlation method (aka pearson or spearman) and correlation co-efficient threshold chosen by user. Returns significantly (p_adjust<0.05) correlated features. Users have option to select the method used to adjust p-values in the config. Correlation-plots get casted on the Report. Additionally, text files are outputted to indicate the significantly correlated features along with their correlation co-efficients and the respective adjusted/corrected p-values.
 
-## 6. Splitdata
+### 6. Splitdata
 [splitdata](https://github.com/skr1/Imagene/blob/f093441aad25e8dbb13f33cfd0523ce74cb6a3de/Imagene_v2_2.py#L289)
 
 Splits data (and labels) into train and test sets and calls normalization for each of those tests depending on the normalization method set by user in the config. Returns normalized train and test data and labels.
 
-## 7. Normal_dataframe
+### 7. Normal_dataframe
+[normal_dataframe](https://github.com/skr1/Imagene/blob/f093441aad25e8dbb13f33cfd0523ce74cb6a3de/Imagene_v2_2.py#L192)
+
+Normalize data and label dataframes (as called from within the splitdata function for the train and test datasets) based on data and label normalization methods defined by user. Set the method to None or 'none' to skip the normalization.
+Returns normalized dataframe.
+
+### 8. BuildModel
+[BuildModel](https://github.com/skr1/Imagene/blob/f093441aad25e8dbb13f33cfd0523ce74cb6a3de/Imagene_v2_2.py#L374)
+
+Initializes the model based on whether gridsearch set to False or True and executes the training accordingly. Tests the model using test data via evaluate method which returns the labels tested successfully at AUC>0.9 and R-square>0.25. More details regarding evaluate method in the Evaluate section below. Further, the returned_labels are permuted randomly multiple times (currently n=20) and the AUCs and R-squares recorded to evaluate p-values for both metrics downstream. The permuted outputs appear both in Report as well as individual text files to indicate the AUCs and R-squares respectively.
+
+### 9. Evaluate
+[evaluate](https://github.com/skr1/Imagene/blob/f093441aad25e8dbb13f33cfd0523ce74cb6a3de/Imagene_v2_2.py#L552)
+
+Evaluates the model's performance and reports variety of metrics such as AUCs, R-squares, RMSE, Stdev and RMSE:Stdev ratio for predicted labels. Also, yields scatter plot for observed v/s expected values for labels, bar-plot to indicate RMSE:Stdev ratio for each label and the plot of AUC v/s decision-thresholds post conversion of target variable values to binary (from continuous) at each decision-threshold (ex: normalized fpkm values: 0.1-0.9) while leaving the predicted variable continuous for each label. From biological perspective, this allows user to deem the AUC of model at a variety of low to high gene-expression cut-offs to decipher the expression level at which the model is confident enough to predict the respective gene label using imaging features from the respective tumor region of interest (ROI). The AUCs and R-squares for each such label are validated further through random permutations as indicated in the BuildModel function above to aid determination of their p-values respectively. 
+Finally, per user review, the gene labels having pvalue=0.0 for both AUC and R-square are reported as results in the manuscript.
+Further, the biological significance of these genes are deemed citing previous results from research in non-radiogenomic domains (such as wet-lab, pure bioinformatics and systems-biology approaches) which further validates ImaGene's findings.
+
+_ImaGene aims to test as many cancer types as possible across multiple organizations across the globe to be able to arrive at a consensus on imaging->omic or omic->imaging predictions thereby achieving the most non-invasive diagnosis for tumors till date._
+
+**We welcome collaborations from multiple labs to run experiments through ImaGene with us (for an expert-guided support) using multimodal datasets such as imaging, genomics, proteomics, therapy outcomes, patient survival, etc. to boost and innovate the treatment strategies for cancer patients worldwide.**
+
+
+
+
+
 
 
 
