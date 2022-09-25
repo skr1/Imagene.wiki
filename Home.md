@@ -1,4 +1,6 @@
 # **ImaGene Workflow**
+<img width="700" alt="image" src="https://user-images.githubusercontent.com/12850934/192150173-5d6e15d0-4c01-4259-a6a8-99cc0cd12b45.png">
+
 
 ## ImaGene's workflow consists of following functions:
 1. Python main
