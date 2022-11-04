@@ -3,6 +3,23 @@
 
 ## [ImaGene's Video Tutorial](https://www.youtube.com/watch?v=5lnVFQyZGiU)
 
+## Models supported (starting from v3.2v):
+      1) Random Forest
+      2) DecisionTree Classifier
+      3) Multi-layer Perceptron (MLP) Classifier
+      4) Support Vector Classifier (SVC)
+      5) Logistic Regression
+      6) Decision Tree Regressor
+      7) Linear Regression
+      8) LinearModel
+      9) multiTaskLinearModel
+      10) LASSO
+      11) multiTaskLASSO
+      
+      Note: Please refer README page as well.
+      
+   
+
 ## ImaGene's workflow consists of following functions:
 1. Python main
 2. Process
